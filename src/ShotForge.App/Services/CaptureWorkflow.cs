@@ -181,12 +181,38 @@ internal sealed class CaptureWorkflow
         string path = _library.NewCapturePath();
         File.WriteAllBytes(path, image.ToPng());
 
-        bool clipboardFailed = _settings.CopyToClipboardAfterCapture && !ClipboardHelper.TrySetImage(image.ToBitmapSource());
+        bool copied = _settings.CopyToClipboardAfterCapture && ClipboardHelper.TrySetImage(image.ToBitmapSource());
+        bool clipboardFailed = _settings.CopyToClipboardAfterCapture && !copied;
         if (clipboardFailed) ErrorLog.Info($"Copiar captura: {ClipboardHelper.LastFailure}");
 
-        if (_settings.OpenEditorAfterCapture) ShowEditor(new EditorDocument(image), path);
-        else if (clipboardFailed) _notify("Captura salva (cópia falhou)", ClipboardHelper.LastFailure ?? "Não foi possível copiar para a área de transferência.", true);
-        else _notify("Captura salva", Path.GetFileName(path), false);
+        if (_settings.OpenEditorAfterCapture && _settings.UseQuickOverlay)
+        {
+            var overlay = new QuickOverlayWindow(
+                image,
+                path,
+                openEditor: () => ShowEditor(new EditorDocument(image), path),
+                pinImage: () => ShowPin(image, path),
+                alreadyCopied: copied);
+            overlay.Show();
+        }
+        else if (_settings.OpenEditorAfterCapture)
+        {
+            ShowEditor(new EditorDocument(image), path);
+        }
+        else if (clipboardFailed)
+        {
+            _notify("Captura salva (cópia falhou)", ClipboardHelper.LastFailure ?? "Não foi possível copiar para a área de transferência.", true);
+        }
+        else
+        {
+            _notify("Captura salva", Path.GetFileName(path), false);
+        }
+    }
+
+    private void ShowPin(PixelBuffer image, string path)
+    {
+        var pin = new PinnedImageWindow(image, img => ShowEditor(new EditorDocument(img), path));
+        pin.Show();
     }
 
     private void ShowEditor(EditorDocument document, string path)

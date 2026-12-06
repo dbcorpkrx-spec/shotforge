@@ -12,7 +12,7 @@
     <AssemblyName>ShotForge</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\ShotForge.ico</ApplicationIcon>
-    <Version>1.0.3</Version>
+    <Version>1.1.0</Version>
     <Product>ShotForge</Product>
     <Description>ShotForge - capturador de tela e editor de imagens</Description>
     <Copyright>Uso pessoal</Copyright>

@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using ShotForge.App.Services;
 using ShotForge.Core.Hotkeys;
 
 namespace ShotForge.App.Settings;
@@ -21,6 +22,7 @@ public partial class StartupStatusWindow : Window
     public StartupStatusWindow(IReadOnlyList<HotkeyStatusRow> rows, bool printScreenMayBeIntercepted = false)
     {
         InitializeComponent();
+        WindowBackdrop.Apply(this);
 
         foreach (HotkeyStatusRow row in rows) Rows.Children.Add(BuildRow(row));
 

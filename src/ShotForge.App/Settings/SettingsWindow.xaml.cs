@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using ShotForge.App.Services;
 using ShotForge.Core.Hotkeys;
 using ShotForge.Core.Settings;
 
@@ -42,6 +43,7 @@ public partial class SettingsWindow : Window
         Func<IReadOnlyDictionary<string, string>, IReadOnlyList<HotkeyBindingFailure>> apply)
     {
         InitializeComponent();
+        WindowBackdrop.Apply(this);
         _apply = apply;
         _working = HotkeyActions.All.ToDictionary(a => a, a => current.TryGetValue(a, out string? t) ? t : "");
 

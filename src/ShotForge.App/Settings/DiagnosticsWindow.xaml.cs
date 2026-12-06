@@ -16,6 +16,7 @@ public partial class DiagnosticsWindow : Window
     public DiagnosticsWindow(AppSettings settings, Func<IReadOnlyList<HotkeyStatusRow>> hotkeyRows)
     {
         InitializeComponent();
+        WindowBackdrop.Apply(this);
         _settings = settings;
         _hotkeyRows = hotkeyRows;
         Loaded += (_, _) => Refresh();

@@ -10,6 +10,7 @@ public partial class TextResultWindow : Window
     public TextResultWindow(OcrResult result, string? clipboardNote = null)
     {
         InitializeComponent();
+        WindowBackdrop.Apply(this);
         ResultBox.Text = result.Text;
         InfoText.Text = result.Lines.Count == 0
             ? "Nenhum texto encontrado"

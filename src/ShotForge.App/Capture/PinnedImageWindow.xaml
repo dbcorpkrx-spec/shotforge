@@ -1,0 +1,45 @@
+<Window x:Class="ShotForge.App.Capture.PinnedImageWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True" Background="Transparent"
+        Topmost="True" ShowInTaskbar="False" WindowStartupLocation="Manual"
+        SizeToContent="WidthAndHeight" UseLayoutRounding="True"
+        MouseLeftButtonDown="OnMouseDown" MouseDoubleClick="OnDoubleClick"
+        PreviewMouseWheel="OnMouseWheel" KeyDown="OnKeyDown"
+        MouseEnter="OnMouseEnter" MouseLeave="OnMouseLeave">
+    <Window.ContextMenu>
+        <ContextMenu>
+            <MenuItem Header="Copiar imagem" Click="OnCopy"/>
+            <MenuItem Header="Abrir no editor" Click="OnEdit"/>
+            <Separator/>
+            <MenuItem Header="Opacidade 100%" Tag="1.0" Click="OnSetOpacity"/>
+            <MenuItem Header="Opacidade 75%" Tag="0.75" Click="OnSetOpacity"/>
+            <MenuItem Header="Opacidade 50%" Tag="0.50" Click="OnSetOpacity"/>
+            <Separator/>
+            <MenuItem Header="Fechar pin (Esc)" Click="OnClose"/>
+        </ContextMenu>
+    </Window.ContextMenu>
+
+    <Border x:Name="Frame" Margin="14" CornerRadius="10" Background="#FF202226" BorderBrush="#FF3F4147" BorderThickness="1.5"
+            Effect="{StaticResource FloatingShadow}" Cursor="SizeAll">
+        <Grid>
+            <Border CornerRadius="8" ClipToBounds="True" Margin="3">
+                <Image x:Name="Preview" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+            </Border>
+
+            <!-- Hover HUD -->
+            <Border x:Name="Hud" VerticalAlignment="Top" HorizontalAlignment="Stretch" Margin="8" Padding="8,4"
+                    CornerRadius="7" Background="#D918191C" BorderBrush="#FF3F4147" BorderThickness="1"
+                    Opacity="0" IsHitTestVisible="False">
+                <DockPanel>
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                        <Button Style="{StaticResource BarButton}" Padding="6,2" FontSize="11" Content="Copiar" Click="OnCopy" ToolTip="Copiar imagem"/>
+                        <Button Style="{StaticResource BarButton}" Padding="6,2" FontSize="11" Content="Editar" Click="OnEdit" ToolTip="Abrir no editor"/>
+                        <Button Style="{StaticResource BarButton}" Padding="6,2" FontSize="11" Content="✕" Click="OnClose" ToolTip="Fechar (Esc)"/>
+                    </StackPanel>
+                    <TextBlock x:Name="HudInfo" Foreground="{StaticResource InkMuted}" FontSize="11" VerticalAlignment="Center" Margin="2,0,8,0"/>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

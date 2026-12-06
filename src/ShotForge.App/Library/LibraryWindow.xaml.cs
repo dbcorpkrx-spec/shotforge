@@ -44,6 +44,7 @@ public partial class LibraryWindow : Window
     internal LibraryWindow(LibraryStore store, Action<string> openFile)
     {
         InitializeComponent();
+        WindowBackdrop.Apply(this);
         _store = store;
         _open = openFile;
         FolderText.Text = store.Folder;

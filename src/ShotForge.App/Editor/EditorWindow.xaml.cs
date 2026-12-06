@@ -4,6 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using Microsoft.Win32;
+using ShotForge.App.Capture;
 using ShotForge.App.Rendering;
 using ShotForge.App.Services;
 using ShotForge.Core.Documents;
@@ -36,6 +37,7 @@ public partial class EditorWindow : Window
     public EditorWindow(EditorDocument document, string sourcePath, AppSettings settings)
     {
         InitializeComponent();
+        WindowBackdrop.Apply(this);
         _sourcePath = sourcePath;
         _settings = settings;
 
@@ -168,7 +170,26 @@ public partial class EditorWindow : Window
             _suppress = true;
             StrokeSlider.Value = Math.Clamp(selected.StrokeWidth, StrokeSlider.Minimum, StrokeSlider.Maximum);
             StrokeLabel.Text = StrokeSlider.Value.ToString("0");
+
+            ContextControls.Visibility = Visibility.Visible;
+            FilledToggle.Visibility = selected is RectAnnotation or EllipseAnnotation ? Visibility.Visible : Visibility.Collapsed;
+            FilledToggle.IsChecked = selected is RectAnnotation { Filled: true } or EllipseAnnotation { Filled: true };
+
+            RoundedToggle.Visibility = selected is RectAnnotation ? Visibility.Visible : Visibility.Collapsed;
+            RoundedToggle.IsChecked = selected is RectAnnotation { CornerRadius: > 0 };
+
+            BoldToggle.Visibility = selected is TextAnnotation ? Visibility.Visible : Visibility.Collapsed;
+            BoldToggle.IsChecked = selected is TextAnnotation { Bold: true };
+
+            BlurStrengthPanel.Visibility = selected is BlurAnnotation ? Visibility.Visible : Visibility.Collapsed;
+            if (selected is BlurAnnotation blur)
+                BlurSlider.Value = Math.Clamp(blur.BlockSize, BlurSlider.Minimum, BlurSlider.Maximum);
+
             _suppress = false;
+        }
+        else
+        {
+            ContextControls.Visibility = Visibility.Collapsed;
         }
         UpdateChrome();
     }
@@ -200,6 +221,7 @@ public partial class EditorWindow : Window
         Surface.Zoom = _zoom;
         // Downscaling needs smoothing; magnifying should show crisp pixels so the user can place marks precisely.
         RenderOptions.SetBitmapScalingMode(Surface, _zoom < 1 ? BitmapScalingMode.HighQuality : BitmapScalingMode.NearestNeighbor);
+        ZoomPercentButton.Content = _zoom.ToString("P0");
         Surface.InvalidateVisual();
         UpdateStatus();
     }
@@ -241,6 +263,7 @@ public partial class EditorWindow : Window
                 case Key.Z: Surface.Undo(); break;
                 case Key.Y: Surface.Redo(); break;
                 case Key.C: CopyImage(); break;
+                case Key.D: Surface.DuplicateSelected(); break;
                 case Key.S: Save(); break;
                 case Key.E: Export(); break;
                 case Key.D0 or Key.NumPad0: FitToWindow(); break;
@@ -341,6 +364,46 @@ public partial class EditorWindow : Window
     private void OnUndo(object sender, RoutedEventArgs e) => Surface.Undo();
     private void OnRedo(object sender, RoutedEventArgs e) => Surface.Redo();
     private void OnDelete(object sender, RoutedEventArgs e) => Surface.DeleteSelected();
+    private void OnDuplicate(object sender, RoutedEventArgs e) => Surface.DuplicateSelected();
+
+    private void OnToggleFilled(object sender, RoutedEventArgs e) =>
+        Surface.ApplyPropertiesToSelected(a =>
+        {
+            bool value = FilledToggle.IsChecked == true;
+            if (a is RectAnnotation r) r.Filled = value;
+            else if (a is EllipseAnnotation el) el.Filled = value;
+        });
+
+    private void OnToggleRounded(object sender, RoutedEventArgs e) =>
+        Surface.ApplyPropertiesToSelected(a =>
+        {
+            if (a is RectAnnotation r) r.CornerRadius = RoundedToggle.IsChecked == true ? 10 : 0;
+        });
+
+    private void OnToggleBold(object sender, RoutedEventArgs e) =>
+        Surface.ApplyPropertiesToSelected(a =>
+        {
+            if (a is TextAnnotation t) t.Bold = BoldToggle.IsChecked == true;
+        });
+
+    private void OnBlurChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+    {
+        if (_suppress || Surface is null) return;
+        Surface.ApplyPropertiesToSelected(a =>
+        {
+            if (a is BlurAnnotation b) b.BlockSize = (int)e.NewValue;
+        }, commit: false);
+    }
+
+    private void OnPinImage(object sender, RoutedEventArgs e)
+    {
+        EndTextEdit(commit: true);
+        PixelBuffer flattened = Surface.Flatten();
+        var pin = new PinnedImageWindow(flattened);
+        pin.Show();
+        SetStatus("Imagem fixada na tela.");
+    }
+
     private void OnSave(object sender, RoutedEventArgs e) => Save();
     private void OnExport(object sender, RoutedEventArgs e) => Export();
     private void OnCopyImage(object sender, RoutedEventArgs e) => CopyImage();

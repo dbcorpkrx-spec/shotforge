@@ -147,6 +147,25 @@ public sealed class EditorSurface : FrameworkElement
         SelectionChanged?.Invoke();
     }
 
+    public void DuplicateSelected()
+    {
+        if (Selected is null) return;
+        Annotation copy = Selected.Clone();
+        copy.Id = Guid.NewGuid();
+        copy.Translate(18, 18);
+        _document.Annotations.Add(copy);
+        Selected = copy;
+        Commit();
+        SelectionChanged?.Invoke();
+    }
+
+    public void ApplyPropertiesToSelected(Action<Annotation> mutate, bool commit = true)
+    {
+        if (Selected is null) return;
+        mutate(Selected);
+        if (commit) Commit(); else InvalidateVisual();
+    }
+
     /// <summary>Applies new color/stroke to the selected annotation as one undoable change.</summary>
     /// <param name="commit">Pass false while a slider is being dragged and call <see cref="Commit"/> once on release,
     /// so one drag produces one undo step instead of dozens.</param>

@@ -41,6 +41,7 @@ public sealed class AppSettings
     public bool PrintScreenAdviceShown { get; set; }
 
     public bool OpenEditorAfterCapture { get; set; } = true;
+    public bool UseQuickOverlay { get; set; } = true;
     public bool CopyToClipboardAfterCapture { get; set; }
 
     /// <summary>BCP-47 tag such as "pt-BR" or "en-US". Empty uses the Windows profile languages.</summary>
