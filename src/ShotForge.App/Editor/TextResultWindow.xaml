@@ -1,0 +1,20 @@
+<Window x:Class="ShotForge.App.Editor.TextResultWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Texto reconhecido" Width="560" Height="420" MinWidth="360" MinHeight="240"
+        Background="#FF1E1F22" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <DockPanel Margin="12">
+        <Border DockPanel.Dock="Top" Margin="0,0,0,10" Padding="10,8" CornerRadius="5" Background="#33FFB74D" BorderBrush="#FFFFB74D" BorderThickness="1"
+                Visibility="{Binding Visibility, ElementName=NoteText}">
+            <TextBlock x:Name="NoteText" Visibility="Collapsed" TextWrapping="Wrap" Foreground="{StaticResource Ink}" LineHeight="19"/>
+        </Border>
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <TextBlock x:Name="InfoText" Foreground="{StaticResource InkMuted}" VerticalAlignment="Center" Margin="0,0,16,0"/>
+            <Button Content="Copiar tudo" Padding="14,6" Margin="0,0,8,0" Click="OnCopy" IsDefault="True"/>
+            <Button Content="Fechar" Padding="14,6" Click="OnClose" IsCancel="True"/>
+        </StackPanel>
+        <TextBox x:Name="ResultBox" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                 Background="#FF2B2D31" Foreground="{StaticResource Ink}" BorderBrush="{StaticResource PanelBorder}"
+                 FontFamily="Segoe UI" FontSize="14" Padding="8"/>
+    </DockPanel>
+</Window>

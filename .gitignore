@@ -1,0 +1,20 @@
+# Build & publish outputs
+bin/
+obj/
+artifacts/
+dist/
+installer/output/
+
+# Visual Studio / IDE
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Test results
+TestResults/
+coverage/
+*.trx
+*.coverage

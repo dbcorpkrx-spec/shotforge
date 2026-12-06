@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <!-- Windows Forms is used only for NotifyIcon (WPF has no tray icon). -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>ShotForge.App</RootNamespace>
+    <AssemblyName>ShotForge</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\ShotForge.ico</ApplicationIcon>
+    <Version>1.0.3</Version>
+    <Product>ShotForge</Product>
+    <Description>ShotForge - capturador de tela e editor de imagens</Description>
+    <Copyright>Uso pessoal</Copyright>
+    <!-- WFAC010 asks to move DPI settings out of the manifest, but that advice is for WinForms (Application.SetHighDpiMode).
+         WPF only honors the manifest, and per-monitor DPI awareness is required for correct capture coordinates. -->
+    <NoWarn>$(NoWarn);WFAC010</NoWarn>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Both UI stacks define Application, MessageBox, Clipboard, Point, Color... Keep the WPF names unambiguous. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Also embedded as a resource: the tray icon needs the exact small size for the current DPI, picked from this file. -->
+    <Resource Include="Assets\ShotForge.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ShotForge.Core\ShotForge.Core.csproj" />
+  </ItemGroup>
+
+</Project>

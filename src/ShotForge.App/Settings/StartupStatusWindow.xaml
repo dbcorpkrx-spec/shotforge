@@ -1,0 +1,48 @@
+<Window x:Class="ShotForge.App.Settings.StartupStatusWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ShotForge" Width="680" SizeToContent="Height" ResizeMode="NoResize"
+        Background="#FF1E1F22" WindowStartupLocation="CenterScreen" Topmost="True">
+    <StackPanel Margin="24,22,24,20">
+        <TextBlock x:Name="Heading" Text="O ShotForge está em execução" FontSize="20" FontWeight="SemiBold" Foreground="{StaticResource Ink}"/>
+
+        <TextBlock Foreground="{StaticResource InkMuted}" TextWrapping="Wrap" Margin="0,8,0,16" LineHeight="21">
+            Ele fica na <Run FontWeight="SemiBold" Foreground="{StaticResource Ink}">bandeja do sistema</Run>, perto do relógio. Se não vir o ícone,
+            clique na seta <Run FontWeight="SemiBold" Foreground="{StaticResource Ink}">^</Run> ao lado do relógio. Use os atalhos abaixo para capturar,
+            ou clique com o botão direito no ícone.
+        </TextBlock>
+
+        <StackPanel x:Name="Rows"/>
+
+        <Border x:Name="ProblemPanel" Visibility="Collapsed" Margin="0,14,0,0" Padding="14,12" CornerRadius="6"
+                Background="#33FF8A80" BorderBrush="#FFFF8A80" BorderThickness="1">
+            <StackPanel>
+                <TextBlock x:Name="ProblemText" TextWrapping="Wrap" Foreground="{StaticResource Ink}" LineHeight="20"/>
+                <TextBlock x:Name="PrintScreenHelp" Visibility="Collapsed" TextWrapping="Wrap" Foreground="{StaticResource Ink}"
+                           LineHeight="20" Margin="0,8,0,0">
+                    O Windows 11 costuma reservar o <Run FontWeight="SemiBold">Print Screen</Run> para a Ferramenta de Captura. Para o ShotForge usá-lo:
+                    Configurações do Windows → Acessibilidade → Teclado → desligue
+                    <Run FontStyle="Italic">“Usar o botão Print Screen para abrir a captura de tela”</Run>. Depois reinicie o ShotForge.
+                </TextBlock>
+            </StackPanel>
+        </Border>
+
+        <Border x:Name="InterceptPanel" Visibility="Collapsed" Margin="0,14,0,0" Padding="14,12" CornerRadius="6"
+                Background="#33FFB74D" BorderBrush="#FFFFB74D" BorderThickness="1">
+            <TextBlock TextWrapping="Wrap" Foreground="{StaticResource Ink}" LineHeight="20">
+                <Run FontWeight="SemiBold">Atenção com o Print Screen sozinho.</Run>
+                O Windows 11 pode usar essa tecla para abrir a Ferramenta de Captura, e isso pode acontecer <Run FontStyle="Italic">mesmo</Run>
+                com o atalho registrado aqui. Se ao apertar <Run FontWeight="SemiBold">Print Screen</Run> não aparecer a seleção do ShotForge, desligue em
+                Configurações → Acessibilidade → Teclado → <Run FontStyle="Italic">“Usar o botão Print Screen para abrir a captura de tela”</Run>
+                e reinicie o ShotForge, ou troque o atalho (os outros atalhos não são afetados).
+            </TextBlock>
+        </Border>
+
+        <DockPanel Margin="0,18,0,0" LastChildFill="False">
+            <Button x:Name="SettingsButton" DockPanel.Dock="Left" Content="Configurações de atalhos…" Padding="14,7" Click="OnOpenSettings"/>
+            <Button x:Name="WindowsButton" DockPanel.Dock="Left" Content="Abrir ajustes do Windows" Padding="14,7" Margin="8,0,0,0"
+                    Visibility="Collapsed" Click="OnOpenWindowsSettings"/>
+            <Button DockPanel.Dock="Right" Content="Entendi" Padding="26,7" IsDefault="True" IsCancel="True" Click="OnClose"/>
+        </DockPanel>
+    </StackPanel>
+</Window>

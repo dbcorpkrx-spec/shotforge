@@ -1,0 +1,24 @@
+<Window x:Class="ShotForge.App.Settings.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ShotForge — Atalhos" Width="680" SizeToContent="Height" ResizeMode="NoResize"
+        Background="#FF1E1F22" WindowStartupLocation="CenterScreen" ShowInTaskbar="True">
+    <StackPanel Margin="22,20,22,18">
+        <TextBlock Text="Atalhos de teclado" FontSize="19" Foreground="{StaticResource Ink}" FontWeight="SemiBold"/>
+        <TextBlock Foreground="{StaticResource InkMuted}" TextWrapping="Wrap" Margin="0,6,0,18" LineHeight="20">
+            Clique na caixa e pressione a combinação que quiser. <Run FontWeight="SemiBold">Esc</Run> cancela a gravação,
+            <Run FontWeight="SemiBold">Backspace</Run> remove o atalho e <Run FontWeight="SemiBold">Tab</Run> passa para o próximo campo.
+            Os atalhos antigos ficam desligados enquanto esta janela está aberta, para você poder gravar uma combinação que já usa.
+        </TextBlock>
+
+        <StackPanel x:Name="Rows"/>
+
+        <TextBlock x:Name="StatusText" Margin="0,12,0,0" TextWrapping="Wrap" Foreground="#FFFF8A80" MinHeight="18"/>
+
+        <DockPanel Margin="0,14,0,0" LastChildFill="False">
+            <Button DockPanel.Dock="Left" Content="Restaurar padrões" Padding="14,6" Click="OnResetAll"/>
+            <Button x:Name="SaveButton" DockPanel.Dock="Right" Content="Salvar" Padding="22,6" Margin="8,0,0,0" IsDefault="True" Click="OnSave"/>
+            <Button DockPanel.Dock="Right" Content="Cancelar" Padding="18,6" IsCancel="True" Click="OnCancel"/>
+        </DockPanel>
+    </StackPanel>
+</Window>
